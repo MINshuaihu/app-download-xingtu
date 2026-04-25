@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APP下载</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;}
+        body{width:100vw;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f5f7fa;padding:20px;}
+        .tips{font-size:18px;color:#333;margin-bottom:20px;text-align:center;}
+        .btn{padding:12px 30px;background:#07c160;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer;}
+    </style>
+</head>
+<body>
+    <div class="tips">请点击右上角「···」<br>选择「在浏览器打开」下载APP</div>
+    <button class="btn" id="downloadBtn">立即下载</button>
+
+    <script>
+        // 在这里替换你的下载链接，iOS填App Store地址，安卓填APK/应用商店地址
+        const iosDownloadUrl = "http://103.40.14.96:5566/d/yzr/xz/星途传奇3.APK";
+        const androidDownloadUrl = "http://103.40.14.96:5566/d/yzr/xz/星途传奇3.APK";
+
+        const ua = navigator.userAgent.toLowerCase();
+        const isIOS = /iphone|ipad|ipod/.test(ua);
+        const isWeixin = ua.indexOf('micromessenger') !== -1;
+        const targetUrl = isIOS ? iosDownloadUrl : androidDownloadUrl;
+
+        // 非微信环境直接跳转
+        if (!isWeixin) {
+            window.location.href = targetUrl;
+        }
+
+        // 按钮点击跳转
+        document.getElementById('downloadBtn').addEventListener('click', function(){
+            window.location.href = targetUrl;
+        });
+    </script>
+</body>
+</html>
